@@ -1,73 +1,69 @@
-# Getting Started with Create React App
+# kaam
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple to-do list app ("kaam" = work/task): a Create React App frontend
+with an optional Electron shell. Todos are stored in the browser's
+`localStorage`, so they persist across reloads.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Add todos from the input box (button or Enter key)
+- Check/uncheck todos (completed items are struck through)
+- "Clear Todo's" removes completed todos; a counter shows how many remain
+- Persistence in `localStorage` (`todoApp.todos`)
+- Optional Electron window (`electron/main.js`) that loads the dev server
+  at `http://localhost:3000`
 
-### `npm start`
+## Quick start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+This is a react-scripts 4-era project; Node 16 is recommended.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+git clone https://github.com/nkitan/kaam
+cd kaam
+npm install
+npm start        # Dev server at http://localhost:3000
+```
 
-### `npm test`
+For the Electron shell (starts the dev server, then opens the Electron
+window — see `electron:start` in `package.json`):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm run electron:start
+```
 
-### `npm run build`
+## Usage
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Type a task in the input box and press **Add Todo** (or Enter).
+2. Click a todo's checkbox to mark it complete/incomplete.
+3. Press **Clear Todo's** to drop all completed todos.
+4. The "<n> left" counter shows how many todos are still open.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+public/              # CRA HTML shell, icons, manifest
+src/
+├── index.js         # React entry point
+├── App.js           # Todo state, localStorage sync, add/clear logic
+├── Todo.js          # Single todo row (checkbox + label)
+├── TodoList.js      # Renders the todo list
+├── App.css / Todo.css
+electron/
+└── main.js          # Electron main process (loads localhost:3000)
+scripts/
+└── sarik.sh         # Legacy one-off cleanup script (unreferenced)
+package.json         # CRA + Electron dependencies and scripts
+```
 
-### `npm run eject`
+## Development
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm test         # CRA/Jest test runner (watch mode)
+npm run build    # Production build into build/
+bash -n scripts/sarik.sh   # Syntax-check only — do not run it casually
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+(Originally bootstrapped with Create React App.)
 
 ## License
 
