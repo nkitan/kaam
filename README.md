@@ -63,6 +63,10 @@ npm run build    # Production build into build/
 bash -n scripts/sarik.sh   # Syntax-check only — do not run it casually
 ```
 
+react-scripts 4 (webpack 4) predates OpenSSL 3: on Node 17+ the build
+needs `NODE_OPTIONS=--openssl-legacy-provider npm run build`, or use
+Node 16 as recommended above.
+
 (Originally bootstrapped with Create React App.)
 
 ## License
